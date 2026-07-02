@@ -1,0 +1,82 @@
+[
+  {
+    "received_at": "2026-06-30T13:09:51.954Z",
+    "patientName": "Abhishek Verma",
+    "patientPhone": "9318332335",
+    "hubspot": {
+      "name": "Abhishek Verma",
+      "phone": "9318332335",
+      "clinic_preference": "Not specified",
+      "source": "Google Ads - Consultation Landing Page",
+      "lead_status": "New Enquiry",
+      "updated_at": "2026-06-30T13:09:51.953Z",
+      "created_at": "2026-06-30T13:09:51.953Z"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "channel": "whatsapp",
+      "to": "9318332335",
+      "template_used": "consultation_confirmation_v1",
+      "message_preview": "Hi Abhishek Verma, thanks for booking with OrthoNow! Our care team will call you shortly to confirm your slot.",
+      "sent_at": "2026-06-30T13:09:51.954Z"
+    },
+    "google_ads": {
+      "conversion_action": "consultation_form_submitted",
+      "lead_phone_hash": "sha256:OTMxODMzMjMz",
+      "fired_at": "2026-06-30T13:09:51.954Z"
+    }
+  },
+  {
+    "received_at": "2026-06-30T13:24:34.551Z",
+    "patientName": "Mrigank SIngh",
+    "patientPhone": "9877754423",
+    "hubspot": {
+      "name": "Mrigank SIngh",
+      "phone": "9877754423",
+      "clinic_preference": "Not specified",
+      "source": "Google Ads - Consultation Landing Page",
+      "lead_status": "New Enquiry",
+      "updated_at": "2026-06-30T13:24:34.551Z",
+      "created_at": "2026-06-30T13:24:34.551Z"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "channel": "whatsapp",
+      "to": "9877754423",
+      "template_used": "consultation_confirmation_v1",
+      "message_preview": "Hi Mrigank SIngh, thanks for booking with OrthoNow! Our care team will call you shortly to confirm your slot.",
+      "sent_at": "2026-06-30T13:24:34.551Z"
+    },
+    "google_ads": {
+      "conversion_action": "consultation_form_submitted",
+      "lead_phone_hash": "sha256:OTg3Nzc1NDQy",
+      "fired_at": "2026-06-30T13:24:34.551Z"
+    }
+  },
+  {
+    "received_at": "2026-07-02T14:00:16.813Z",
+    "patientName": "Abhishek Verma",
+    "patientPhone": "9318332335",
+    "hubspot": {
+      "name": "Abhishek Verma",
+      "phone": "9318332335",
+      "clinic_preference": "Not specified",
+      "source": "Google Ads - Consultation Landing Page",
+      "lead_status": "New Enquiry",
+      "updated_at": "2026-07-02T14:00:16.811Z"
+    },
+    "whatsapp": {
+      "status": "sent",
+      "channel": "whatsapp",
+      "to": "9318332335",
+      "template_used": "consultation_confirmation_v1",
+      "message_preview": "Hi Abhishek Verma, thanks for booking with OrthoNow! Our care team will call you shortly to confirm your slot.",
+      "sent_at": "2026-07-02T14:00:16.813Z"
+    },
+    "google_ads": {
+      "conversion_action": "consultation_form_submitted",
+      "lead_phone_hash": "sha256:OTMxODMzMjMz",
+      "fired_at": "2026-07-02T14:00:16.813Z"
+    }
+  }
+]

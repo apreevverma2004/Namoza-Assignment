@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Mobile-first viewport, no external font/image requests -> keeps PageSpeed Mobile fast -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Expert Orthopaedic Consultation | OrthoNow</title>
+<meta name="description" content="Knee or back pain? Get an expert orthopaedic opinion from OrthoNow's specialists across Bengaluru. Book your consultation in under a minute.">
+
+<style>
+  /* ---------------------------------------------------------------
+     DESIGN TOKENS
+     System font stack = zero network requests = faster LCP/CLS.
+     ----------------------------------------------------------------*/
+  :root{
+    --color-bg:#f7f5f2;
+    --color-surface:#ffffff;
+    --color-primary:#0f5c4d;     /* deep clinical green - trust, calm */
+    --color-primary-dark:#0a4338;
+    --color-accent:#e2762e;      /* warm CTA orange for contrast/urgency */
+    --color-text:#1a2421;
+    --color-text-muted:#5b6b66;
+    --color-border:#e3ded6;
+    --radius:14px;
+    --max-width:480px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    background:var(--color-bg);
+    color:var(--color-text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:20px 18px 40px;
+  }
+
+  /* ---------------- HEADER / TRUST STRIP ---------------- */
+  header.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 18px;
+    background:var(--color-surface);
+    border-bottom:1px solid var(--color-border);
+  }
+  .brand{
+    font-weight:700;
+    font-size:18px;
+    color:var(--color-primary);
+    letter-spacing:-0.3px;
+  }
+  .brand small{
+    display:block;
+    font-weight:400;
+    font-size:11px;
+    color:var(--color-text-muted);
+  }
+  .clinic-count-pill{
+    background:#eef5f2;
+    color:var(--color-primary);
+    font-size:12px;
+    font-weight:600;
+    padding:6px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    text-align:center;
+    padding:28px 0 8px;
+  }
+  .hero h1{
+    font-size:26px;
+    line-height:1.25;
+    font-weight:800;
+    letter-spacing:-0.4px;
+    color:var(--color-text);
+  }
+  .hero h1 span{ color:var(--color-primary); }
+  .hero p.sub{
+    margin-top:10px;
+    font-size:15px;
+    color:var(--color-text-muted);
+    padding:0 6px;
+  }
+
+  /* ---------------- TRUST ROW (SVG icons, no image requests) ---------------- */
+  .trust-row{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:20px;
+    padding:14px 10px;
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    border-radius:var(--radius);
+  }
+  .trust-item{
+    flex:1;
+    text-align:center;
+    font-size:11.5px;
+    color:var(--color-text-muted);
+  }
+  .trust-item strong{
+    display:block;
+    font-size:17px;
+    color:var(--color-primary);
+    font-weight:800;
+  }
+
+  /* ---------------- FORM CARD ---------------- */
+  .form-card{
+    margin-top:22px;
+    background:var(--color-surface);
+    border-radius:var(--radius);
+    border:1px solid var(--color-border);
+    padding:22px 18px;
+    box-shadow:0 6px 20px -10px rgba(15,92,77,0.25);
+  }
+  .form-card h2{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .form-card p.hint{
+    font-size:12.5px;
+    color:var(--color-text-muted);
+    margin-bottom:16px;
+  }
+
+  .field{ margin-bottom:14px; }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--color-text);
+  }
+  .field input{
+    width:100%;
+    padding:13px 14px;
+    font-size:16px; /* 16px prevents iOS auto-zoom on focus */
+    border:1.5px solid var(--color-border);
+    border-radius:10px;
+    background:#fbfaf8;
+    color:var(--color-text);
+  }
+  .field input:focus{
+    outline:none;
+    border-color:var(--color-primary);
+    background:#fff;
+  }
+  .field .error{
+    display:none;
+    color:#b3261e;
+    font-size:11.5px;
+    margin-top:5px;
+  }
+  .field.invalid input{ border-color:#b3261e; }
+  .field.invalid .error{ display:block; }
+
+  .cta-btn{
+    width:100%;
+    padding:15px;
+    margin-top:6px;
+    border:none;
+    border-radius:10px;
+    background:var(--color-accent);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:0.2px;
+    cursor:pointer;
+    transition:transform .08s ease, background .15s ease;
+  }
+  .cta-btn:active{ transform:scale(0.98); }
+  .cta-btn:hover{ background:#cc6420; }
+
+  .micro-trust{
+    text-align:center;
+    font-size:11px;
+    color:var(--color-text-muted);
+    margin-top:10px;
+  }
+
+  /* ---------------- THANK YOU STATE ---------------- */
+  .thankyou{
+    display:none;
+    text-align:center;
+    padding:10px 4px 4px;
+  }
+  .thankyou.show{ display:block; }
+  .form-card.hidden{ display:none; }
+
+  .check-circle{
+    width:54px;height:54px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:#eef5f2;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thankyou h2{ font-size:18px; font-weight:800; margin-bottom:8px; }
+  .thankyou p{ font-size:13.5px; color:var(--color-text-muted); }
+
+  /* ---------------- FOOTER NOTE ---------------- */
+  footer.note{
+    margin-top:26px;
+    text-align:center;
+    font-size:11px;
+    color:var(--color-text-muted);
+  }
+
+  @media (min-width:520px){
+    .hero h1{ font-size:30px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">OrthoNow<small>Orthopaedic Specialists</small></div>
+  <div class="clinic-count-pill">9 Clinics · Bengaluru, Hyderabad, Chennai</div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Don't let knee or back pain <span>wait another day.</span></h1>
+    <p class="sub">Get an expert orthopaedic opinion from OrthoNow's specialists. Book your consultation in under a minute — no waiting rooms, no confusion.</p>
+  </section>
+
+  <!-- Trust element: credentials + clinic count + review score, all text/SVG, zero image requests -->
+  <section class="trust-row" aria-label="Why patients trust OrthoNow">
+    <div class="trust-item"><strong>9</strong>Clinics across 3 cities</div>
+    <div class="trust-item"><strong>40+</strong>Orthopaedic specialists</div>
+    <div class="trust-item"><strong>4.7★</strong>Average patient rating</div>
+  </section>
+
+  <!-- ============ FORM CARD ============ -->
+  <section class="form-card" id="formCard">
+    <h2>Book your consultation</h2>
+    <p class="hint">Takes under 60 seconds. Our team will call you to confirm a slot.</p>
+
+    <form id="consultForm" novalidate>
+      <div class="field" id="nameField">
+        <label for="patientName">Full name</label>
+        <input type="text" id="patientName" name="patientName" placeholder="e.g. Anita Rao" autocomplete="name" required>
+        <span class="error">Please enter your name.</span>
+      </div>
+
+      <div class="field" id="phoneField">
+        <label for="patientPhone">Phone number</label>
+        <input type="tel" id="patientPhone" name="patientPhone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="10" required>
+        <span class="error">Please enter a valid 10-digit phone number.</span>
+      </div>
+
+      <button type="submit" class="cta-btn">Book My Free Consultation</button>
+      <p class="micro-trust">No spam. We call once to confirm your slot.</p>
+    </form>
+  </section>
+
+  <!-- ============ THANK YOU STATE (shown after submit, no reload) ============ -->
+  <section class="thankyou" id="thankYou" aria-live="polite">
+    <div class="check-circle">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 13l4 4L19 7" stroke="#0f5c4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Request received, <span id="thankYouName">there</span>!</h2>
+    <p>Our care team will call you within the next few hours to confirm your appointment slot.</p>
+  </section>
+
+  <footer class="note">OrthoNow is a registered orthopaedic care provider. Your information is used only to contact you about this enquiry.</footer>
+
+</main>
+
+<script>
+/* =====================================================================
+   FORM SUBMISSION LOGIC
+   - Client-side validation only (no backend in this take-home build)
+   - On valid submit: push to dataLayer, then swap to thank-you state
+   - No page reload: preventDefault() + DOM swap
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  // GTM requires window.dataLayer to exist before any push.
+  // In production this array is normally initialised by the GTM snippet itself;
+  // we guard here so the page still works if GTM hasn't loaded yet.
+  window.dataLayer = window.dataLayer || [];
+
+  var form        = document.getElementById('consultForm');
+  var nameInput   = document.getElementById('patientName');
+  var phoneInput  = document.getElementById('patientPhone');
+  var nameField   = document.getElementById('nameField');
+  var phoneField  = document.getElementById('phoneField');
+  var formCard    = document.getElementById('formCard');
+  var thankYou    = document.getElementById('thankYou');
+  var thankYouName= document.getElementById('thankYouName');
+
+  function isValidPhone(value) {
+    // Basic Indian mobile validation: exactly 10 digits, starts 6-9
+    return /^[6-9]\d{9}$/.test(value.trim());
+  }
+
+  function setFieldValid(fieldEl, valid) {
+    fieldEl.classList.toggle('invalid', !valid);
+  }
+
+  function validate() {
+    var nameValid  = nameInput.value.trim().length >= 2;
+    var phoneValid = isValidPhone(phoneInput.value);
+
+    setFieldValid(nameField, nameValid);
+    setFieldValid(phoneField, phoneValid);
+
+    return nameValid && phoneValid;
+  }
+
+  // Strip non-digits as the user types into the phone field
+  phoneInput.addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); // critical: stops native reload / GET navigation
+
+    if (!validate()) {
+      return; // inline errors already shown via setFieldValid
+    }
+
+    var patientName = nameInput.value.trim();
+    var patientPhone = phoneInput.value.trim();
+
+    // --- GTM dataLayer push: fires ONLY on successful, validated submit ---
+    window.dataLayer.push({
+      event: 'consultation_form_submitted',
+      form_name: 'book_a_consultation_landing',
+      lead_phone_provided: true,        // boolean, not raw PII, by design
+      campaign: 'expert_opinion_knee_back_pain',
+      city: 'Bengaluru'
+    });
+
+    // Swap UI to thank-you state without a page reload
+    thankYouName.textContent = patientName.split(' ')[0];
+    formCard.classList.add('hidden');
+    thankYou.classList.add('show');
+
+    // Send the actual lead data (name/phone) to the backend — kept separate
+    // from the dataLayer push above, which intentionally excludes PII.
+    // This calls the mock-backend (see /mock-backend) which simulates the
+    // HubSpot upsert + WhatsApp send + Google Ads conversion log described
+    // in Task 03. Points at localhost:4000 for local testing; swap for the
+    // real production endpoint when deployed.
+    fetch('http://localhost:4000/api/consultation-leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ patientName, patientPhone })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) { console.log('Lead synced to mock backend:', data); })
+      .catch(function (err) {
+        // Fails silently for the user (thank-you state already shown) but
+        // logs for debugging — in production this would also trigger a
+        // retry/alert per the Task 03 fallback design.
+        console.warn('Mock backend not running or unreachable:', err.message);
+      });
+  });
+
+})();
+</script>
+
+</body>
+</html>
